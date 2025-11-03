@@ -1,0 +1,8 @@
+com\warehouse\service\AuthenticationServiceTest.class
+com\warehouse\service\UserServiceTest.class
+com\warehouse\WarehouseManagementApplicationTests.class
+com\warehouse\service\InventoryRecordServiceTest.class
+com\warehouse\controller\ProductControllerTest.class
+com\warehouse\service\ProductServiceTest.class
+com\warehouse\TestConfig.class
+com\warehouse\repository\ProductRepositoryTest.class
