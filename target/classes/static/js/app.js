@@ -37,6 +37,9 @@ class WarehouseApp {
             return;
         }
 
+        // 确保API客户端有正确的token
+        window.api.setToken(token);
+
         try {
             // 验证token并获取用户信息
             const response = await window.AuthAPI.getCurrentUser();
@@ -574,13 +577,19 @@ class WarehouseApp {
         event.preventDefault();
         
         const productData = {
-            name: document.getElementById('productName').value.trim(),
+            productCode: document.getElementById('productCode').value.trim(),
+            productName: document.getElementById('productName').value.trim(),
             description: document.getElementById('productDescription').value.trim(),
-            quantity: parseInt(document.getElementById('initialStock').value) || 0,
-            safetyStock: parseInt(document.getElementById('safetyStock').value) || 0
+            currentStock: parseInt(document.getElementById('initialStock').value) || 0,
+            safeStock: parseInt(document.getElementById('safetyStock').value) || 0
         };
 
-        if (!productData.name) {
+        if (!productData.productCode) {
+            Utils.showError('请输入商品编码');
+            return;
+        }
+
+        if (!productData.productName) {
             Utils.showError('请输入商品名称');
             return;
         }

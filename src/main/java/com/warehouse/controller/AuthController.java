@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -102,6 +103,34 @@ public class AuthController {
             return ResponseEntity.ok(ApiResponse.success("令牌验证成功", user));
         } catch (Exception e) {
             log.error("令牌验证失败: {}", e.getMessage());
+            return ResponseEntity.badRequest()
+                    .body(ApiResponse.error(e.getMessage()));
+        }
+    }
+    
+    /**
+     * 获取当前用户信息
+     * @return 当前用户信息
+     */
+    @GetMapping("/me")
+    public ResponseEntity<ApiResponse<User>> getCurrentUser(HttpServletRequest request) {
+        try {
+            // 从请求头中获取JWT token
+            String authHeader = request.getHeader("Authorization");
+            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+                return ResponseEntity.badRequest()
+                        .body(ApiResponse.error("缺少认证令牌"));
+            }
+            
+            String token = authHeader.substring(7);
+            User user = authenticationService.validateToken(token);
+            
+            // 不返回密码信息
+            user.setPassword(null);
+            
+            return ResponseEntity.ok(ApiResponse.success("获取用户信息成功", user));
+        } catch (Exception e) {
+            log.error("获取当前用户信息失败: {}", e.getMessage());
             return ResponseEntity.badRequest()
                     .body(ApiResponse.error(e.getMessage()));
         }
